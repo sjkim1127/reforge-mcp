@@ -8,6 +8,8 @@
   <a href="../README.md">English</a> · <strong>한국어</strong>
 </p>
 
+> **프로젝트 상태: 아카이브됨 (2026-12-15).** 개발을 중단했고 저장소는 읽기 전용입니다. 측정 결과와 알려진 한계는 [영문 README](../README.md)의 상태 공지를 참고하세요.
+
 **C·C++·Java·Python·Go 프로그램과 의존 생태계를 Rust로 자동 이전하는 Agent용 MCP 인프라**를 목표로 합니다. Linux 커널, Ghidra, Spring Boot는 대표 검증 대상이며 프로젝트 규모의 상한을 두는 기준이 아닙니다. 기존 프로젝트 이름은 Fossil-MCP입니다.
 
 ## 제품 방향

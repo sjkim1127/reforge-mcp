@@ -12,6 +12,18 @@
   <strong>English</strong> · <a href="docs/README_KO.md">한국어</a>
 </p>
 
+> **Project status: archived (2026-12-15).** Development has stopped and this repository is read-only. It remains as a working reference for fail-closed C-to-Rust differential verification exposed over MCP.
+>
+> Measured at archive time (Homebrew Clang 22.1.8 on macOS arm64, corpora under `vendor/` fetched from upstream):
+>
+> | Benchmark | Result |
+> |---|---|
+> | `scripts/clang_benchmark.py` (1,685 real C translation units), strict profile | 503 translated, 100% of those compile as `#![no_std]` |
+> | Same corpus, `--profile general` | 687 translated, 100% of those compile as `#![no_std]` |
+> | `scripts/oss_e2e_benchmark.py` (10 OSS projects) | 10/10 translated and built; 9/10 pass the unmodified upstream suite. `urlparser` builds but its upstream test crashes on an upstream heap overflow, and the C and Rust crash signals differ on this host. |
+>
+> Known limits: whole-unit rejection on any unsupported construct (inline assembly, variadic functions, mutable globals, `static` locals), no C++/Java/Python/Go backends, and no kernel execution worker. The largest single blocker in musl (529 units) is `register ... __asm__("reg")` syscall wrappers, which surface as `AsmLabelAttr` under a misleading "zero or one initializer" error; allowing that attribute alone does not help because the same units then fail on `GCCAsmStmt`. Pruning unreachable header `inline` functions could unblock roughly 212 of them but was not implemented. The roadmap and design documents describe goals, not delivered capability.
+
 Reforge-MCP (formerly Fossil-MCP) targets automated porting of C, C++, Java, Python, and Go programs—alongside their dependency graphs—to Rust. Representative benchmark targets include kernel subsystems, general-purpose C libraries, Ghidra, and Spring Boot without imposing architectural upper bounds on project size.
 
 ---
