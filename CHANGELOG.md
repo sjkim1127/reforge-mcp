@@ -9,6 +9,12 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Status
+- Project archived on 2026-12-15; no further releases are planned. See the status note in `README.md`.
+
+### Removed
+- Unused `rmcp` workspace dependency and unused `schemars` dependency from `reforge-server`.
+
 ### Added
 - `generate_port_cases`: coverage-guided verification input generation over the original C (UBSan + SanitizerCoverage `trace-pc-guard,trace-cmp`, fork per input, hit-count buckets, comparison-operand dictionary, greedy set cover plus value-diverse samples). Undefined-behavior, crash, and timeout inputs are reported separately and excluded from cases. Results persist as `case_generations` job evidence.
 - `verify_port` accepts typed fixtures (64-bit signed/unsigned integers and finite floats) and `use_generated_cases`; `Engine::verify_values` and `Engine::generate_cases` expose the same in the library.
